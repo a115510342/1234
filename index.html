@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>3C 數位館｜Samsung &amp; Apple 品牌與精選推薦手機 App</title>
+  <meta name="description" content="3C PRODUCT COMPANY 行動版 App 網站：探索 Samsung 與 Apple 品牌故事、精選高 CP 值手機推薦、規格比較、官方宣傳影片、購物車預約與傑昇通信門市導航。" />
+  <meta name="theme-color" content="#2563eb" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#080d17" media="(prefers-color-scheme: dark)" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="3C 數位館" />
+  <meta property="og:title" content="3C 數位館｜Samsung &amp; Apple 旗艦手機 App" />
+  <meta property="og:description" content="一鍵比較 Samsung Galaxy S26 Ultra、Apple iPhone 17 Pro Max 與 Galaxy A56 5G，體驗流暢的行動選購與門市導航。" />
+  <meta property="og:type" content="website" />
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icons/favicon.svg" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body>
+  <!-- Sticky Glass Top App Bar -->
+  <header class="app-header">
+    <div class="container app-header-inner">
+      <a href="#home" class="brand-link" data-nav="home" aria-label="回到首頁">
+        <div class="brand-avatar">
+          <img src="picture/2.jpg" alt="3C 數位館標誌" />
+        </div>
+        <div class="brand-title-wrap">
+          <span class="brand-title">3C 數位館</span>
+          <span class="brand-sub">Samsung · Apple 旗艦情報</span>
+        </div>
+      </a>
+
+      <!-- Desktop Pill Nav -->
+      <nav class="desktop-nav" aria-label="主要導覽">
+        <button type="button" class="desktop-nav-btn active" data-nav="home">首頁</button>
+        <button type="button" class="desktop-nav-btn" data-nav="brands">品牌介紹</button>
+        <button type="button" class="desktop-nav-btn" data-nav="shop">推薦手機</button>
+        <button type="button" class="desktop-nav-btn" data-nav="contact">門市與聯絡</button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="install-chip" id="installBtn" aria-label="安裝 App 到主畫面">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+          <span>安裝 App</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="openSearchBtn" aria-label="搜尋手機、品牌與影片">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </button>
+
+        <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="切換深淺色主題">
+          <svg id="themeIconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg id="themeIconSun" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+
+        <button type="button" class="icon-btn" id="openCartBtn" aria-label="開啟購物車">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2.5 3.5H5l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h9.4a1.5 1.5 0 0 0 1.46-1.16L21.5 7H6"/></svg>
+          <span class="cart-badge empty" id="cartBadge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container app-main">
+    <!-- ==================== VIEW: HOME ==================== -->
+    <section class="view active" id="view-home" aria-label="首頁">
+      <!-- Swipeable Hero Carousel -->
+      <div class="section">
+        <div class="hero-wrap">
+          <div class="hero-track" id="heroTrack">
+            <article class="hero-slide">
+              <img src="picture/images%20(3).jpg" alt="Apple iPhone 系列精選外觀" />
+              <div class="hero-scrim">
+                <span class="hero-pill">Apple 旗艦精選</span>
+                <h1 class="hero-title">極簡美學與極致效能</h1>
+                <p class="hero-desc">探索 iPhone 17 Pro Max 與完整 Apple 跨裝置生態系，穩定效能與超長續航一次擁有。</p>
+                <div class="hero-cta-row">
+                  <button type="button" class="btn btn-white" data-nav="shop">立即選購</button>
+                  <button type="button" class="btn btn-ghost-light" data-goto-brand="apple">認識 Apple</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="hero-slide">
+              <img src="picture/images%20(2).jpg" alt="Samsung Galaxy S26 系列旗艦手機" />
+              <div class="hero-scrim">
+                <span class="hero-pill">Samsung Galaxy AI</span>
+                <h2 class="hero-title">Galaxy S26 Ultra 震撼登場</h2>
+                <p class="hero-desc">首創智慧防窺螢幕、2 億畫素主鏡頭與 5 倍長焦夜拍，散熱與效能全面進化。</p>
+                <div class="hero-cta-row">
+                  <button type="button" class="btn btn-white" data-open-product="s26-ultra">查看規格</button>
+                  <button type="button" class="btn btn-ghost-light" data-goto-brand="samsung">認識 Samsung</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="hero-slide">
+              <img src="picture/images%20(4).jpg" alt="各品牌熱門旗艦手機陣容" />
+              <div class="hero-scrim">
+                <span class="hero-pill">傑昇通信 · 實機體驗</span>
+                <h2 class="hero-title">精選三大高 CP 值機型</h2>
+                <p class="hero-desc">橫跨性能、價格與日常續航綜合評估，幫你快速選出最適合的新手機。</p>
+                <div class="hero-cta-row">
+                  <button type="button" class="btn btn-white" data-nav="shop">瀏覽推薦</button>
+                  <button type="button" class="btn btn-ghost-light" data-nav="contact">門市導航</button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <button type="button" class="hero-arrow prev" id="heroPrev" aria-label="上一張">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <button type="button" class="hero-arrow next" id="heroNext" aria-label="下一張">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+          <div class="hero-dots" id="heroDots" role="tablist" aria-label="輪播頁數"></div>
+        </div>
+      </div>
+
+      <!-- Quick Action Tiles -->
+      <div class="section">
+        <div class="quick-grid">
+          <button type="button" class="quick-tile" data-nav="shop">
+            <span class="quick-icon blue">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18h3"/></svg>
+            </span>
+            <span class="quick-label">推薦手機</span>
+          </button>
+          <button type="button" class="quick-tile" data-nav="brands">
+            <span class="quick-icon purple">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7l9 5 9-5-9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>
+            </span>
+            <span class="quick-label">品牌故事</span>
+          </button>
+          <button type="button" class="quick-tile" data-scroll-target="homeVideos">
+            <span class="quick-icon rose">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m10 9 5 3-5 3V9Z"/></svg>
+            </span>
+            <span class="quick-label">宣傳影片</span>
+          </button>
+          <button type="button" class="quick-tile" data-nav="contact">
+            <span class="quick-icon emerald">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.5a7 7 0 1 0-14 0C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+            </span>
+            <span class="quick-label">門市導航</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Featured Products Strip -->
+      <div class="section">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Featured Picks</div>
+            <h2 class="section-title">本季人氣推薦手機</h2>
+          </div>
+          <button type="button" class="section-link" data-nav="shop">查看全部 →</button>
+        </div>
+        <div class="product-strip" id="homeFeaturedStrip"></div>
+      </div>
+
+      <!-- 3 Evaluation Pillars -->
+      <div class="section">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">How We Pick</div>
+            <h2 class="section-title">三大評選指標</h2>
+          </div>
+        </div>
+        <div class="pillars-grid">
+          <div class="pillar-card">
+            <div class="pillar-icon perf">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </div>
+            <div>
+              <h3 class="pillar-title">性能評估</h3>
+              <p class="pillar-desc">從各類手機性能對比選出性能最好的三部手機型號。</p>
+            </div>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-icon price">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </div>
+            <div>
+              <h3 class="pillar-title">價錢評估</h3>
+              <p class="pillar-desc">從各類手機價格對比選出價格最便宜的三部手機型號。</p>
+            </div>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-icon share">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg>
+            </div>
+            <div>
+              <h3 class="pillar-title">手機分享</h3>
+              <p class="pillar-desc">分享綜合性能與價錢 CP 值最高的三部手機型號。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Brand Preview -->
+      <div class="section">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Flagship Brands</div>
+            <h2 class="section-title">兩大科技生態系</h2>
+          </div>
+          <button type="button" class="section-link" data-nav="brands">深入了解 →</button>
+        </div>
+        <div class="brand-preview-grid">
+          <div class="brand-card">
+            <div class="brand-card-top">
+              <div class="brand-logo-well">
+                <img src="picture/images%20(5)%20(1)%20(1).jpg" alt="Samsung 品牌標誌" />
+              </div>
+              <span class="brand-year-badge">1938 創立 · 韓國</span>
+            </div>
+            <h3>SAMSUNG 公司介紹</h3>
+            <p>憑藉 Galaxy 智慧型手機與穿戴裝置、QLED/OLED 顯示螢幕與智慧家電，以及記憶體晶片與半導體代工三大核心業務，構築完整科技生態系。</p>
+            <div><button type="button" class="btn btn-soft" data-goto-brand="samsung">查看完整簡介</button></div>
+          </div>
+          <div class="brand-card">
+            <div class="brand-card-top">
+              <div class="brand-logo-well">
+                <img src="picture/images%20(1).png" alt="Apple 品牌標誌" />
+              </div>
+              <span class="brand-year-badge">1976 創立 · 美國</span>
+            </div>
+            <h3>APPLE 公司介紹</h3>
+            <p>憑藉極簡美學設計與軟硬體高度整合優勢，結合自研 Apple 晶片、專屬作業系統及 iCloud、App Store，打造高黏著度跨裝置體驗。</p>
+            <div><button type="button" class="btn btn-soft" data-goto-brand="apple">查看完整簡介</button></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Official Promo Videos -->
+      <div class="section" id="homeVideos">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Video Hub</div>
+            <h2 class="section-title">精選官方宣傳片</h2>
+          </div>
+        </div>
+        <div class="video-grid" id="videoGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: BRANDS ==================== -->
+    <section class="view" id="view-brands" aria-label="品牌介紹">
+      <div class="section">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Brand Stories</div>
+            <h1 class="section-title" style="font-size:1.55rem">品牌介紹與規格對比</h1>
+          </div>
+        </div>
+
+        <div class="segmented" role="tablist" aria-label="品牌篩選">
+          <button type="button" class="seg-btn active" data-brand-filter="all">全部</button>
+          <button type="button" class="seg-btn" data-brand-filter="samsung">SAMSUNG</button>
+          <button type="button" class="seg-btn" data-brand-filter="apple">APPLE</button>
+        </div>
+
+        <div class="brand-preview-grid" id="brandDetailsGrid">
+          <article class="brand-card" data-brand-item="samsung">
+            <div class="brand-card-top">
+              <div class="brand-logo-well">
+                <img src="picture/images%20(5)%20(1)%20(1).jpg" alt="Samsung 品牌標誌" />
+              </div>
+              <span class="brand-year-badge">Est. 1938</span>
+            </div>
+            <h3>SAMSUNG — 公司介紹</h3>
+            <p>創立於 1938 年的韓國全球科技巨頭，從早期貿易商社轉型為電子龍頭後，憑藉 Galaxy 智慧型手機與穿戴裝置、QLED/OLED 顯示螢幕與智慧家電，以及全球領先的記憶體晶片與半導體代工三大核心業務，構築起橫跨消費電子到關鍵零組件的完整科技生態系。</p>
+            <div class="chip-row">
+              <span class="info-chip">Galaxy 智慧型手機</span>
+              <span class="info-chip">QLED / OLED 顯示技術</span>
+              <span class="info-chip">記憶體晶片與半導體</span>
+              <span class="info-chip">智慧家電生態系</span>
+            </div>
+            <div>
+              <button type="button" class="btn btn-primary" data-shop-filter="Samsung">瀏覽 Samsung 機型</button>
+            </div>
+          </article>
+
+          <article class="brand-card" data-brand-item="apple">
+            <div class="brand-card-top">
+              <div class="brand-logo-well">
+                <img src="picture/images%20(1).png" alt="Apple 品牌標誌" />
+              </div>
+              <span class="brand-year-badge">Est. 1976</span>
+            </div>
+            <h3>APPLE — 公司介紹</h3>
+            <p>創立於 1976 年的美國全球科技巨頭，從車庫起家打造個人電腦後，憑藉極簡美學設計與軟硬體高度整合的優勢，以 iPhone、iPad、Mac 與穿戴裝置為核心，結合自研 Apple 晶片、專屬作業系統及 iCloud、App Store 等數位服務，建構出具備高黏著度與流暢跨裝置體驗的封閉式科技生態系。</p>
+            <div class="chip-row">
+              <span class="info-chip">iPhone / iPad / Mac</span>
+              <span class="info-chip">自研 Apple 晶片</span>
+              <span class="info-chip">iCloud &amp; App Store</span>
+              <span class="info-chip">軟硬體高度整合</span>
+            </div>
+            <div>
+              <button type="button" class="btn btn-primary" data-shop-filter="Apple">瀏覽 Apple 機型</button>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Spec Comparison Table -->
+      <div class="section">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Quick Compare</div>
+            <h2 class="section-title">三大推薦手機快速比較</h2>
+          </div>
+        </div>
+        <div class="table-card">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>比較項目</th>
+                <th>Galaxy S26 Ultra</th>
+                <th>iPhone 17 Pro Max</th>
+                <th>Galaxy A56 5G</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="label-col">品牌</td>
+                <td>Samsung</td>
+                <td>Apple</td>
+                <td>Samsung</td>
+              </tr>
+              <tr>
+                <td class="label-col">優惠價</td>
+                <td><strong style="color:var(--danger)">NT$ 49,000</strong></td>
+                <td><strong style="color:var(--danger)">NT$ 44,800</strong></td>
+                <td><strong style="color:var(--danger)">NT$ 16,900</strong></td>
+              </tr>
+              <tr>
+                <td class="label-col">定位特色</td>
+                <td>極致旗艦 / 專業影像</td>
+                <td>穩定效能 / 超強續航</td>
+                <td>高 CP 值 / 日常大螢幕</td>
+              </tr>
+              <tr>
+                <td class="label-col">核心亮點</td>
+                <td>智慧防窺螢幕、2 億畫素主鏡頭、5 倍長焦夜拍</td>
+                <td>抗反射高亮螢幕、低發熱穩定晶片、長效電池</td>
+                <td>6.7 吋大螢幕、金屬中框、IP67 防塵防水</td>
+              </tr>
+              <tr>
+                <td class="label-col">適合族群</td>
+                <td>攝影愛好者、重度多工</td>
+                <td>iOS 生態用戶、追求穩定</td>
+                <td>學生族群、日常滑社群追劇</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: SHOP ==================== -->
+    <section class="view" id="view-shop" aria-label="推薦手機商店">
+      <div class="shop-banner">
+        <img src="picture/images%20(1).jpg" alt="推薦手機展示橫幅" />
+        <div class="shop-banner-overlay">
+          <span class="hero-pill" style="margin-bottom:8px">以下為整理後的精選手機</span>
+          <h2>推薦手機專區</h2>
+          <p>結合性能評估、價錢評估與 CP 值手機分享，點擊商品卡即可查看詳細亮點或加入購物車。</p>
+        </div>
+      </div>
+
+      <div class="filter-bar" id="shopFilterBar" role="tablist" aria-label="商品篩選與排序">
+        <button type="button" class="filter-chip active" data-filter="all">全部機型</button>
+        <button type="button" class="filter-chip" data-filter="Samsung">Samsung</button>
+        <button type="button" class="filter-chip" data-filter="Apple">Apple</button>
+        <button type="button" class="filter-chip" data-filter="flagship">旗艦效能</button>
+        <button type="button" class="filter-chip" data-filter="cp">高 CP 值</button>
+        <button type="button" class="filter-chip" data-filter="price-asc">價格低 → 高</button>
+        <button type="button" class="filter-chip" data-filter="price-desc">價格高 → 低</button>
+      </div>
+
+      <div class="section">
+        <div class="product-grid" id="shopProductGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: CONTACT ==================== -->
+    <section class="view" id="view-contact" aria-label="門市與聯絡資訊">
+      <div class="section">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Store &amp; Contact</div>
+            <h1 class="section-title" style="font-size:1.55rem">聯絡 3C 產品公司</h1>
+          </div>
+        </div>
+
+        <div class="contact-grid">
+          <div class="card">
+            <div class="status-row">
+              <div>
+                <h2 style="margin:0;font-size:1.2rem;font-weight:800">傑昇通信 · 合作實體門市</h2>
+                <span class="muted-note">營業時間：12:00 ~ 21:30</span>
+              </div>
+              <span class="status-badge open" id="storeStatusBadge">
+                <span class="status-dot"></span>
+                <span id="storeStatusText">營業中</span>
+              </span>
+            </div>
+
+            <div class="info-list">
+              <div class="info-item">
+                <div class="info-item-main">
+                  <div class="info-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.5a7 7 0 1 0-14 0C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+                  </div>
+                  <div>
+                    <div class="info-label">公司聯絡地址</div>
+                    <div class="info-value">845 高雄市內門區<span style="white-space:nowrap">大學路200號</span></div>
+                  </div>
+                </div>
+                <button type="button" class="btn btn-soft" style="padding:7px 12px;font-size:0.78rem" id="copyAddrBtn">複製</button>
+              </div>
+
+              <div class="info-item">
+                <div class="info-item-main">
+                  <div class="info-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3.1 5.2 2 2 0 0 1 5.1 3h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L9.1 10.9a16 16 0 0 0 4 4l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+                  </div>
+                  <div>
+                    <div class="info-label">聯絡電話</div>
+                    <div class="info-value">07-6678888</div>
+                  </div>
+                </div>
+                <a href="tel:076678888" class="btn btn-soft" style="padding:7px 12px;font-size:0.78rem">撥打</a>
+              </div>
+
+              <div class="info-item">
+                <div class="info-item-main">
+                  <div class="info-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg>
+                  </div>
+                  <div>
+                    <div class="info-label">電子郵件</div>
+                    <div class="info-value">itc4331@g2.usc.edu.tw</div>
+                  </div>
+                </div>
+                <a href="mailto:itc4331@g2.usc.edu.tw" class="btn btn-soft" style="padding:7px 12px;font-size:0.78rem">寄信</a>
+              </div>
+
+              <div class="info-item">
+                <div class="info-item-main">
+                  <div class="info-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><path d="m9 20 3-6 3 6M6 12l6-2 6 2M12 10v4"/></svg>
+                  </div>
+                  <div>
+                    <div class="info-label">交通方式</div>
+                    <div class="info-value">實踐大學徒步 <span style="white-space:nowrap">5 小時 27 分鐘</span></div>
+                  </div>
+                </div>
+                <a href="https://maps.app.goo.gl/sB5cNbnE9z9PkbVE7" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding:7px 12px;font-size:0.78rem">導航</a>
+              </div>
+            </div>
+
+            <iframe
+              class="map-frame"
+              title="傑昇通信門市 Google 地圖"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d918.3906802936132!2d120.29482077234219!3d22.96632600000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3442a922875e0493%3A0xdcb7532daa987242!2z5YKR5piH6YCa5L-hLeatuOS7geS4reWxseW6lw!5e0!3m2!1szh-TW!2stw!4v1797472202089!5m2!1szh-TW!2stw"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          </div>
+
+          <div class="card">
+            <h2 style="margin:0 0 6px;font-size:1.2rem;font-weight:800">預約實機體驗 / 留言諮詢</h2>
+            <p class="muted-note" style="margin:0 0 16px">想先保留手機或詢問資費方案？留下資訊，此表單為前端互動展示。</p>
+            <form id="contactForm">
+              <div class="form-group">
+                <label class="form-label" for="cName">聯絡姓名</label>
+                <input class="form-control" id="cName" type="text" required placeholder="請輸入您的稱呼" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="cPhone">聯絡電話或 Email</label>
+                <input class="form-control" id="cPhone" type="text" required placeholder="例如：0912-345-678" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="cModel">想了解的機型</label>
+                <select class="form-control" id="cModel">
+                  <option value="Samsung Galaxy S26 Ultra">Samsung Galaxy S26 Ultra (NT$ 49,000)</option>
+                  <option value="Apple iPhone 17 Pro Max">Apple iPhone 17 Pro Max (NT$ 44,800)</option>
+                  <option value="Samsung Galaxy A56 5G">Samsung Galaxy A56 5G (NT$ 16,900)</option>
+                  <option value="其他 3C 諮詢">其他 3C 諮詢</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="cMsg">諮詢內容</label>
+                <textarea class="form-control" id="cMsg" rows="3" placeholder="想詢問現貨顏色、舊換新或門市預約時間..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">送出諮詢預約</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p class="footer-tagline">3C PRODUCT COMPANY · Go Out Touch Some Grass</p>
+      <div class="social-row">
+        <a class="social-btn" href="#home" data-nav="home" aria-label="Instagram" title="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+        </a>
+        <a class="social-btn" href="mailto:itc4331@g2.usc.edu.tw" aria-label="Email" title="寄送 Email">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg>
+        </a>
+        <a class="social-btn" href="tel:076678888" aria-label="撥打電話" title="撥打 07-6678888">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3.1 5.2 2 2 0 0 1 5.1 3h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L9.1 10.9a16 16 0 0 0 4 4l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+        </a>
+        <a class="social-btn" href="https://maps.app.goo.gl/sB5cNbnE9z9PkbVE7" target="_blank" rel="noopener noreferrer" aria-label="Google Map 導航" title="Google Map 導航">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.5a7 7 0 1 0-14 0C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+        </a>
+      </div>
+      <p class="footer-copy">© 2026 A115510342 鐘昱丞 · TAIWAN STUDENT 2026. All Rights Reserved.</p>
+      <div style="margin-top:12px">
+        <button type="button" class="btn btn-soft" id="footerInstallBtn" style="padding:8px 14px;font-size:0.8rem">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+          將 3C 數位館安裝到主畫面
+        </button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Fixed Bottom Tab Bar (Mobile App Navigation) -->
+  <nav class="bottom-tabs" aria-label="底部主選單">
+    <button type="button" class="tab-btn active" data-nav="home">
+      <span class="tab-icon-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10.5 9-7 9 7V20a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 20v-9.5Z"/><path d="M9 21.5V14h6v7.5"/></svg>
+      </span>
+      <span>首頁</span>
+    </button>
+    <button type="button" class="tab-btn" data-nav="brands">
+      <span class="tab-icon-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7l9 5 9-5-9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>
+      </span>
+      <span>品牌</span>
+    </button>
+    <button type="button" class="tab-btn" data-nav="shop">
+      <span class="tab-icon-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1.2 12.2A2 2 0 0 1 17.2 21H6.8a2 2 0 0 1-2-1.8L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+      </span>
+      <span>選購</span>
+    </button>
+    <button type="button" class="tab-btn" data-nav="contact">
+      <span class="tab-icon-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.5a7 7 0 1 0-14 0C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+      </span>
+      <span>聯絡</span>
+    </button>
+  </nav>
+
+  <!-- Shared Overlay Backdrop -->
+  <div class="backdrop" id="backdrop"></div>
+
+  <!-- Live Search Overlay -->
+  <div class="search-sheet" id="searchSheet" role="dialog" aria-label="站內搜尋">
+    <div class="search-box">
+      <div class="search-input-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input class="search-input" id="searchInput" type="search" placeholder="搜尋手機型號、Samsung、Apple、宣傳片..." autocomplete="off" />
+      </div>
+      <button type="button" class="btn btn-outline" id="closeSearchBtn">關閉</button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+
+  <!-- Shopping Cart Drawer -->
+  <aside class="drawer drawer-cart" id="cartDrawer" role="dialog" aria-label="購物車">
+    <div class="drawer-header">
+      <h2 class="drawer-title">購物車 <span class="muted-note" id="cartCountText">(0)</span></h2>
+      <button type="button" class="icon-btn" id="closeCartBtn" aria-label="關閉購物車">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="cartBody"></div>
+    <div class="drawer-footer" id="cartFooter"></div>
+  </aside>
+
+  <!-- Product Detail / Video / Install Bottom Sheet -->
+  <div class="sheet" id="modalSheet" role="dialog" aria-modal="true" aria-label="詳細資訊">
+    <div class="sheet-handle"></div>
+    <div class="sheet-content" id="modalContent"></div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

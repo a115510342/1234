@@ -1,0 +1,26 @@
+{
+  "name": "3C 數位館｜Samsung & Apple 旗艦手機 App",
+  "short_name": "3C 數位館",
+  "description": "探索 Samsung 與 Apple 品牌故事、精選高 CP 值手機推薦、實機規格比較、官方宣傳影片與傑昇通信門市導航。",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0b0f19",
+  "theme_color": "#2563eb",
+  "lang": "zh-TW",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
